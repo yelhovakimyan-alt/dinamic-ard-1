@@ -1,0 +1,17 @@
+{
+  "name": "js-ardyunq-4",
+  "version": "1.0.0",
+  "description": "",
+  "main": "ardyunq4.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "fs": "^0.0.1-security",
+    "http": "^0.0.1-security"
+  }
+}

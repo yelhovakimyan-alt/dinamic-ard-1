@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Գրքերի համակարգ</title>
+</head>
+<body>
+<h2>Գրքերի գրանցման համակարգ</h2>
+
+<input id="book" placeholder="Գրքի անունը">
+<input id="author" placeholder="Հեղինակը">
+
+<button onclick="addBook()">Ավելացնել գիրք</button>
+
+<ul id="list"></ul>
+<script>
+async function addBook() {
+    let book = document.getElementById("book").value;
+    let author = document.getElementById("author").value;
+    if (book == "" || author == "") {
+        alert("Լրացրեք բոլոր դաշտերը");
+        return;
+    }
+    await fetch("/add", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({book, author})
+    });
+    showBooks();
+}
+async function showBooks() {
+    let response = await fetch("/books");
+    let books = await response.json();
+    document.getElementById("list").innerHTML = "";
+    for (let b of books) {
+        document.getElementById("list").innerHTML +=
+            "<li>" + b[0] + " - " + b[1] + "</li>";
+    }
+}
+showBooks();
+</script>
+</body>
+</html>
